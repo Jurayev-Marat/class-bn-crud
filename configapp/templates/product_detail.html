@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ product.product_name }} - Do'konIM{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h4 class="mb-0">
+                        <i class="bi bi-info-circle me-2"></i>
+                        {{ product.product_name }} - Tafsilotlar
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4 text-center">
+                            {% if product.photo %}
+                                <img src="{{ product.photo.url }}" alt="{{ product.product_name }}" 
+                                     class="img-fluid rounded" style="max-height: 300px;">
+                            {% else %}
+                                <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400&h=300&fit=crop" 
+                                     class="img-fluid rounded" alt="Rasm yo'q">
+                            {% endif %}
+                        </div>
+                        <div class="col-md-8">
+                            <table class="table table-bordered">
+                                <tr>
+                                    <th width="30%">Mahsulot Nomi</th>
+                                    <td>{{ product.product_name }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Narxi</th>
+                                    <td>${{ product.unit_price }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Kategoriya</th>
+                                    <td>{{ product.category.category_name }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Yetkazib Beruvchi</th>
+                                    <td>{{ product.suppliers.company_name }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Yaratilgan Sana</th>
+                                    <td>{{ product.created_at|date:"d.m.Y H:i" }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Yangilangan Sana</th>
+                                    <td>{{ product.updated_at|date:"d.m.Y H:i" }}</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-2 justify-content-end mt-4">
+                        <a href="{% url 'product_list' %}" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left me-2"></i>Ortga
+                        </a>
+                        <a href="{% url 'product_update' product.id %}" class="btn btn-warning">
+                            <i class="bi bi-pencil me-2"></i>Tahrirlash
+                        </a>
+                        <a href="{% url 'product_delete' product.id %}" class="btn btn-danger">
+                            <i class="bi bi-trash me-2"></i>O'chirish
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

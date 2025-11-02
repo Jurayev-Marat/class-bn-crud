@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    {% if form.instance.pk %}Kategoriyani Tahrirlash{% else %}Yangi Kategoriya{% endif %} - Do'konIM
+{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header {% if form.instance.pk %}bg-warning{% else %}bg-primary{% endif %} text-white">
+                    <h4 class="mb-0">
+                        <i class="bi {% if form.instance.pk %}bi-pencil{% else %}bi-plus-circle{% endif %} me-2"></i>
+                        {% if form.instance.pk %}
+                            "{{ form.instance.category_name }}" ni Tahrirlash
+                        {% else %}
+                            Yangi Kategoriya Qo'shish
+                        {% endif %}
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        {% if form.errors %}
+                        <div class="alert alert-danger">
+                            <h6 class="alert-heading">Xatoliklar:</h6>
+                            <ul class="mb-0">
+                                {% for field in form %}
+                                    {% for error in field.errors %}
+                                        <li>{{ field.label }}: {{ error }}</li>
+                                    {% endfor %}
+                                {% endfor %}
+                            </ul>
+                        </div>
+                        {% endif %}
+
+                        <div class="mb-3">
+                            <label for="{{ form.category_name.id_for_label }}" class="form-label required-field">
+                                Kategoriya Nomi
+                            </label>
+                            {{ form.category_name }}
+                            <div class="form-text">
+                                Kategoriya nomi bosh harf bilan boshlanishi va raqam bo'lmasligi kerak
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="{{ form.description.id_for_label }}" class="form-label">
+                                Tavsif
+                            </label>
+                            {{ form.description }}
+                        </div>
+
+                        <div class="d-flex gap-2 justify-content-end">
+                            <a href="{% url 'category_list' %}" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left me-2"></i>Bekor Qilish
+                            </a>
+                            <button type="submit" class="btn {% if form.instance.pk %}btn-warning{% else %}btn-primary{% endif %}">
+                                <i class="bi bi-check-lg me-2"></i>
+                                {% if form.instance.pk %}Yangilash{% else %}Qo'shish{% endif %}
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

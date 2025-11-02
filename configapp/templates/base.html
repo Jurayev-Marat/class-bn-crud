@@ -1,0 +1,72 @@
+<!-- Navigation qismini yangilang -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="{% url 'home' %}">
+            <i class="bi bi-shop me-2"></i>Do'konIM
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarMain">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}"
+                       href="{% url 'home' %}">
+                        <i class="bi bi-house me-1"></i>Bosh Sahifa
+                    </a>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                        <i class="bi bi-collection me-1"></i>Kategoriyalar
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="{% url 'category_list' %}">
+                            <i class="bi bi-list me-2"></i>Barcha Kategoriyalar
+                        </a></li>
+                        <li><a class="dropdown-item" href="{% url 'category_create' %}">
+                            <i class="bi bi-plus-circle me-2"></i>Yangi Kategoriya
+                        </a></li>
+                    </ul>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                        <i class="bi bi-box me-1"></i>Mahsulotlar
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="{% url 'product_list' %}">
+                            <i class="bi bi-grid me-2"></i>Barcha Mahsulotlar
+                        </a></li>
+                        <li><a class="dropdown-item" href="{% url 'product_create' %}">
+                            <i class="bi bi-plus-circle me-2"></i>Yangi Mahsulot
+                        </a></li>
+                    </ul>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                        <i class="bi bi-truck me-1"></i>Yetkazib Beruvchilar
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="{% url 'suppliers_list' %}">
+                            <i class="bi bi-building me-2"></i>Barcha Yetkazib Beruvchilar
+                        </a></li>
+                        <li><a class="dropdown-item" href="{% url 'suppliers_create' %}">
+                            <i class="bi bi-plus-circle me-2"></i>Yangi Yetkazib Beruvchi
+                        </a></li>
+                    </ul>
+                </li>
+            </ul>
+
+            <div class="d-flex align-items-center">
+                <span class="navbar-text me-3">
+                    <i class="bi bi-box-seam me-1"></i>
+                    {{ products_count }} mahsulot
+                </span>
+            </div>
+        </div>
+    </div>
+</nav>
